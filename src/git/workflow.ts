@@ -74,7 +74,7 @@ export function gitCommit(
   const msg = message || defaultMsg;
 
   // Stage vault/ + src/ + scripts/ + key config files.
-  git(rootDir, "add vault/ src/ scripts/ package.json package-lock.json tsconfig.json .nvmrc .gitignore .env.example README.md services/");
+  git(rootDir, "add vault/ src/ scripts/ bootstrap.sh package.json package-lock.json tsconfig.json .nvmrc .gitignore .env.example README.md services/");
 
   // Check if there's anything to commit.
   const diff = git(rootDir, "diff --cached --stat");
@@ -83,7 +83,15 @@ export function gitCommit(
   }
 
   const count = diff.split("\n").length;
-  git(rootDir, `commit -m ${JSON.stringify(msg)}`);
+  // Use -F - to read the message from stdin, so multi-line messages survive
+  // intact (JSON.stringify collapses newlines into literal \n).
+  execSync(`git commit -F -`, {
+    cwd: rootDir,
+    encoding: "utf8",
+    timeout: 10000,
+    input: msg,
+    stdio: ["pipe", "pipe", "pipe"],
+  });
   const hash = git(rootDir, "rev-parse --short HEAD");
   return { hash, count };
 }
