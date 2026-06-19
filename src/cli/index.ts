@@ -222,9 +222,22 @@ program
 
 program
   .command("doctor")
-  .description("(Phase 5) Environment & index health self-check")
-  .action(() => {
-    console.log("doctor: not implemented yet (Phase 5).");
+  .description("Environment & index health self-check")
+  .action(async () => {
+    const config = loadConfig();
+    const { doctor } = await import("../migrate/doctor.js");
+    const { checks, allOk } = await doctor(config);
+    const label = (ok: boolean) => (ok ? "✓" : "✗");
+    for (const c of checks) {
+      console.log(`${label(c.ok)} ${c.name.padEnd(20)} ${c.detail}`);
+    }
+    console.log("");
+    if (allOk) {
+      console.log("all checks passed.");
+    } else {
+      console.log("some checks failed — see details above.");
+      process.exit(1);
+    }
   });
 
 program.parseAsync().catch((err) => {

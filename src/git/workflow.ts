@@ -73,10 +73,8 @@ export function gitCommit(
   const defaultMsg = `chore(vault): snapshot ${new Date().toISOString()}`;
   const msg = message || defaultMsg;
 
-  // Stage vault/ + src/ + key config files.
-  git(rootDir, "add vault/ src/ package.json package-lock.json tsconfig.json .nvmrc .gitignore .env.example README.md services/");
-  // Stage any templates
-  git(rootDir, "add vault/templates/");
+  // Stage vault/ + src/ + scripts/ + key config files.
+  git(rootDir, "add vault/ src/ scripts/ package.json package-lock.json tsconfig.json .nvmrc .gitignore .env.example README.md services/");
 
   // Check if there's anything to commit.
   const diff = git(rootDir, "diff --cached --stat");

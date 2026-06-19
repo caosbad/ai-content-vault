@@ -1,0 +1,26 @@
+# ─────────────────────────────────────────────────────────────
+# ai-vault external services (EXTENSION POINT)
+#
+# This file is EMPTY by default — ai-vault is self-contained (SQLite +
+# transformers.js need no external services). It exists so that when you DO
+# need a database, a vector store, or any other service, you add it here and
+# `bootstrap.sh` will start it automatically with `docker compose up -d`.
+#
+# Example — add a Postgres if you later outgrow SQLite:
+#
+#   services:
+#     postgres:
+#       image: postgres:16-alpine
+#       environment:
+#         POSTGRES_DB: aivault
+#         POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev}
+#       volumes:
+#         - ../data/postgres:/var/lib/postgresql/data
+#       ports:
+#         - "5432:5432"
+#
+# Then reference it in .env and the relevant indexer module.
+# `bootstrap.sh` detects non-empty service definitions and starts them.
+# ─────────────────────────────────────────────────────────────
+
+# (no services defined — ai-vault runs fully self-contained)

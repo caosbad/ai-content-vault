@@ -59,6 +59,21 @@ npm run index                 # rebuilds the search index from Markdown (no migr
 That's it. Source data (Markdown, code, config templates) lives in git. Derived
 data (the SQLite index, `node_modules`, downloaded models) is **regenerated**, never migrated.
 
+### Migration notes
+
+- **Embedding model downloads automatically** the first time `npm run index`
+  runs on a new host. If `huggingface.co`'s CDN is slow/blocked on your network
+  (common outside US/EU), set a mirror in `.env`:
+  ```
+  HF_ENDPOINT=https://hf-mirror.com
+  ```
+- **Switching embedding provider/model** (e.g. transformers → ollama, or a
+  larger model) is safe: the next `index` run detects the change via a stored
+  fingerprint and automatically drops + rebuilds the vector tables. FTS is
+  unaffected. Set `EMBED_PROVIDER=ollama` + `OLLAMA_*` in `.env` to switch.
+- **No cloud AI provider is ever required.** Both the default transformers.js
+  path and the optional Ollama path run entirely on your hardware.
+
 ## Commands
 
 ```bash
