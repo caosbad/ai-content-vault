@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Derived data — regenerated on each machine, NEVER migrated
+data/index.sqlite
+data/index.sqlite-shm
+data/index.sqlite-wal
+data/*.sqlite
+data/*.sqlite-*
+
+# Local environment (committed template is .env.example)
+.env
+.env.local
+.env.*.local
+
+# Transformers.js model cache (downloaded automatically per machine)
+.cache/
+models/
+
+# PKM tool working files — high churn, cause merge conflicts
+# We DO keep shareable PKM config, but ignore machine-specific state.
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
+vault/.obsidian/cache
+vault/.obsidian/plugins/*/data.json
+vault/.obsidian/appearance.json
+vault/.logseq/
+vault/.trash/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
