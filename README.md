@@ -111,3 +111,4 @@ No code changes needed for plain services.
 
 Scaffold — Phase 1 (skeleton) complete. See the project roadmap in source:
 storage → indexing → retrieval → git workflow → migration tooling.
+# ai-content-vault
